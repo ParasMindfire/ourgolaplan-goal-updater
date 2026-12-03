@@ -1,0 +1,33 @@
+name: Update goals
+
+on:
+  schedule:
+    # 13:17 UTC = 18:47 IST, Monday to Friday. Cron here is always UTC.
+    - cron: '17 13 * * 1-5'
+  workflow_dispatch: # adds a "Run workflow" button for manual runs
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm install
+
+      - run: npx playwright install --with-deps chromium
+
+      - run: node update-goals.js
+        env:
+          GOALPLAN_USER: ${{ secrets.GOALPLAN_USER }}
+          GOALPLAN_PASS: ${{ secrets.GOALPLAN_PASS }}
+
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: error-screenshot
+          path: update-goals-error.png

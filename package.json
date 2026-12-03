@@ -1,0 +1,16 @@
+{
+  "name": "goal-updater",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ticks daily goals on ourgoalplan.co.in automatically",
+  "main": "update-goals.js",
+  "scripts": {
+    "start": "node update-goals.js",
+    "dry": "node update-goals.js --dry-run --headed",
+    "headed": "node update-goals.js --headed"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "playwright": "^1.49.0"
+  }
+}
