@@ -73,7 +73,7 @@ This ticks only that goal (exact text, case-insensitive) and clicks Update. Refr
 
 ## 3. Daily use
 
-- **Schedule:** Mon–Fri at 18:47 IST. To change it, edit the `cron` line in the workflow file. Cron there is UTC (IST − 5:30). Use `1-6` for Mon–Sat. GitHub can start scheduled runs 5–30 minutes late.
+- **Schedule:** Mon–Fri at 18:30 IST. To change it, edit the `cron` line in the workflow file. Cron there is UTC (IST − 5:30). Use `1-6` for Mon–Sat. GitHub can start scheduled runs 5–30 minutes late.
 - **Leave:** apply it in the goal system as usual; the script sees `(Not Working)` and skips.
 - **Public holidays:** add them to `leave.txt` (editable on github.com or the GitHub app):
   ```
